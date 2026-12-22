@@ -1,0 +1,40 @@
+/* Reader refinements for the Theory tab */
+:root{--reader-scale:1}
+#questionView .theory-question-nav{position:sticky;top:8px;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(58,39,70,.08);scroll-margin-top:10px}
+#questionView .q{max-width:920px;margin-inline:auto;width:100%;scroll-margin-top:112px}
+#questionView .short-answer{font-size:calc(15px * var(--reader-scale));line-height:1.78}
+#questionView .full-answer .answer{font-size:calc(15px * var(--reader-scale));line-height:1.82;max-width:78ch}
+#questionView .full-answer .answer table{font-size:calc(14px * var(--reader-scale))}
+#questionView .study-content{padding-top:16px}
+#questionView .short-answer h4{display:flex;align-items:center;gap:8px}
+#questionView .short-answer h4::before{content:"";width:8px;height:8px;border-radius:50%;background:#b778aa;flex:none}
+#questionView .full-answer{border-color:#e7dceb;background:#fff}
+#questionView .full-answer summary{color:#704c82}
+.reader-controls{display:flex;align-items:center;gap:5px;margin-left:4px;padding-left:9px;border-left:1px solid #e7dceb}
+.reader-control{min-height:36px;padding:6px 10px;border:1px solid #e5d8eb;border-radius:9px;background:#fff;color:#634675;font:650 12px system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.reader-control:hover,.reader-control:focus-visible{border-color:#bd9acb;background:#f7f0fa;outline:2px solid transparent}
+.reader-control[aria-pressed="true"]{background:#754f88;border-color:#754f88;color:#fff}
+.reader-control.font-control{min-width:37px;padding-inline:8px;font-size:14px}
+body.reader-mode{background:#fbf8fc}
+body.reader-mode .top,body.reader-mode>.shell>.tabs,body.reader-mode .foot{display:none!important}
+body.reader-mode .shell{max-width:980px;padding-top:12px}
+body.reader-mode #questionView .theory-question-nav{top:0;background:rgba(251,248,252,.97);border-color:#dbc9e4}
+body.reader-mode #questionView .q{max-width:850px;padding:clamp(20px,4vw,38px);box-shadow:0 14px 40px rgba(60,39,72,.08)}
+body.reader-mode #questionView .q h3{font-size:clamp(19px,2.5vw,24px);line-height:1.45}
+body.reader-mode #questionView .short-answer{font-size:calc(16px * var(--reader-scale));line-height:1.9;background:#faf6fb;padding:clamp(16px,3vw,24px)}
+body.reader-mode #questionView .full-answer .answer{font-size:calc(16px * var(--reader-scale));line-height:1.92;max-width:74ch}
+body.reader-mode #questionView .crossref-return{top:4px}
+@media(max-width:760px){#questionView .theory-question-nav{top:4px;gap:8px}.reader-controls{width:100%;margin:2px 0 0;padding:7px 0 0;border-left:0;border-top:1px solid #e7dceb;justify-content:flex-end}.reader-control{min-height:34px;padding:5px 8px}.question-stepper{flex-wrap:wrap}.reader-mode .shell{padding-inline:10px!important}body.reader-mode #questionView .theory-question-nav{top:0}}
+@media(prefers-reduced-motion:reduce){#questionView .q,.reader-control{scroll-behavior:auto;transition:none!important}}
+
+/* Keep the reader toolbar and answer content inside the card instead of leaving a blank rail. */
+#questionView .theory-question-nav{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px}
+#questionView .theory-question-nav>.back{grid-column:1;grid-row:1}
+#questionView .theory-question-nav>h2{grid-column:2;grid-row:1;min-width:0}
+#questionView .question-stepper{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;width:100%;max-width:100%;min-width:0;margin:0}
+#questionView .question-stepper select{width:min(310px,32vw);max-width:100%;min-width:0;text-overflow:ellipsis}
+#questionView .reader-controls{margin-left:auto;flex-wrap:wrap;max-width:100%}
+#questionView .full-answer .answer{width:100%;max-width:100%}
+#questionView .short-answer li{margin:.24em 0;padding:.08em 0}
+@media(max-width:760px){#questionView .theory-question-nav{grid-template-columns:minmax(0,1fr);row-gap:8px}#questionView .theory-question-nav>.back,#questionView .theory-question-nav>h2,#questionView .question-stepper{grid-column:1;grid-row:auto}#questionView .question-stepper{justify-content:flex-start}#questionView .question-stepper select{width:min(52vw,300px)}#questionView .reader-controls{margin-left:0;width:100%;justify-content:flex-end}}
+@media(max-width:460px){#questionView .question-stepper{gap:6px}#questionView .question-stepper select{width:100%;flex:1 1 100%}#questionView .reader-controls{justify-content:flex-start}}

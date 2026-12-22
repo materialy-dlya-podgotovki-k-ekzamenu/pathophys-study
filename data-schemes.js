@@ -1,0 +1,1 @@
+window.PATHO_SCHEMES = [];
