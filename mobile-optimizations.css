@@ -1,7 +1,7 @@
 /* Phone-first refinements for narrow Android/iOS screens */
 :root{scroll-padding-top:calc(12px + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{max-width:100%;min-width:320px;overflow-x:hidden}body{-webkit-tap-highlight-color:rgba(117,79,136,.12);padding-bottom:env(safe-area-inset-bottom)}
-.hemogram-mobile-diff{display:none}button,a,summary,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(151,103,174,.35);outline-offset:2px}
+.hemogram-mobile-diff{display:none}.mobile-table-cards{display:none}button,a,summary,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(151,103,174,.35);outline-offset:2px}
 @media(max-width:760px){
  .shell{width:100%;max-width:100%;padding:14px 12px calc(24px + env(safe-area-inset-bottom))}
  .top{gap:10px;padding:8px 0 15px}.brand{font-size:clamp(20px,6vw,25px)}.progressbox{width:100%;min-width:0}
